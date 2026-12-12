@@ -1,5 +1,11 @@
 (in-package :with-user-abort)
 
+#+abcl
+(eval-when (compile load eval)
+  (define-condition abcl-interrupt (condition) ()
+    (:documentation "ABCL signals no condition for Ctrl-C (the JVM exits):
+a condition nobody signals, so USER-ABORT has a superclass.")))
+
 (eval-when (compile load eval)
 
   (defun get-implementation-condition ()
@@ -9,7 +15,8 @@
      #+clisp system::simple-interrupt-condition
      #+ecl ext:interactive-interrupt
      #+allegro excl:interrupt-signal
-     #+lispworks conditions:keyboard-break)))
+     #+lispworks conditions:keyboard-break
+     #+abcl abcl-interrupt)))
 
 (define-condition user-abort (#.(get-implementation-condition))
   ()
