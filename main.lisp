@@ -16,7 +16,8 @@ a condition nobody signals, so USER-ABORT has a superclass.")))
      #+ecl ext:interactive-interrupt
      #+allegro excl:interrupt-signal
      #+lispworks conditions:keyboard-break
-     #+abcl abcl-interrupt)))
+     #+abcl abcl-interrupt
+     #+miser miser-sys:interactive-interrupt)))
 
 (define-condition user-abort (#.(get-implementation-condition))
   ()
